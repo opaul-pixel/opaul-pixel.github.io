@@ -15,6 +15,7 @@
     --focus:center 26%;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0; min-height:100vh; color:var(--text);
@@ -34,6 +35,7 @@
     flex-direction:column; align-items:center; padding:0 18px 26px;}
   body[data-screen="welcome"] #welcome{display:flex}
   body[data-screen="finder"]  #finder {display:flex}
+  body[data-screen="evening"] #evening{display:flex}
   .wrap{width:100%; max-width:430px; margin:0 auto; flex:1; display:flex; flex-direction:column}
 
   /* ---------- sparkles ---------- */
@@ -152,6 +154,92 @@
   .again{margin:16px auto 0; display:block; background:none; border:0; cursor:pointer;
     color:var(--hi); font-family:inherit; font-size:14px; text-decoration:underline}
 
+  /* ---------- quick links (welcome) ---------- */
+  .quick{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 0}
+  .qcard{text-align:left; padding:15px 15px 14px; border:1px solid var(--line); border-radius:var(--radius);
+    background:var(--surface); color:var(--text); font-family:inherit; cursor:pointer;
+    -webkit-tap-highlight-color:transparent; transition:transform .15s, background .15s}
+  .qcard:active{transform:scale(.97); background:var(--surface-2)}
+  .qcard svg{display:block; width:22px; height:22px; stroke:var(--hi); fill:none; stroke-width:1.6;
+    stroke-linecap:round; stroke-linejoin:round; margin-bottom:9px}
+  .qcard b{display:block; font-family:Fraunces,Georgia,serif; font-weight:500; font-size:19px; letter-spacing:-.005em}
+  .qcard span{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
+
+  /* ---------- room map ---------- */
+  .mapbox{margin:22px -10px 0; padding:14px 8px 12px; border:1px solid var(--line); border-radius:18px;
+    background:rgba(0,0,0,.22); text-align:center; cursor:zoom-in; -webkit-tap-highlight-color:transparent}
+  .maphead{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin:0 0 8px}
+  .mapbox svg{display:block; width:100%; height:auto}
+  .where{font-family:Fraunces,Georgia,serif; font-style:italic; font-size:16.5px; color:var(--hi); margin:10px 8px 0; line-height:1.35}
+  .zoomhint{font-size:12px; color:var(--muted); margin:6px 0 0}
+  .rm-wall{fill:rgba(255,255,255,.025); stroke:rgba(230,199,159,.4); stroke-width:2.5}
+  .rm-door{stroke:var(--hi); stroke-width:5; stroke-linecap:round; opacity:.7}
+  .rm-fur{fill:rgba(230,199,159,.08); stroke:rgba(230,199,159,.4); stroke-width:1.5}
+  .rm-main{fill:rgba(230,199,159,.18); stroke:rgba(230,199,159,.6); stroke-width:1.5}
+  .rm-dash{fill:none; stroke:rgba(230,199,159,.35); stroke-width:1.5; stroke-dasharray:5 4}
+  .rm-lbl{fill:rgba(230,199,159,.82); font:600 11px Inter,sans-serif; letter-spacing:.08em; text-anchor:middle}
+  .rm-lbl.big{font-size:13px}
+  .tb{fill:rgba(255,255,255,.09); stroke:rgba(227,137,155,.5); stroke-width:1.5}
+  .ch{fill:rgba(227,137,155,.3)}
+  .tx{fill:#D9C5C8; font:600 21px Inter,sans-serif; text-anchor:middle}
+  .tx.sm{font-size:14px}
+  .hl .tb{fill:var(--accent); stroke:var(--hi); stroke-width:3.5}
+  .hl .ch{fill:var(--hi)}
+  .hl .tx{fill:#fff; font-size:26px}
+  .pulse{fill:var(--glow); stroke:var(--hi); stroke-width:2.5; transform-box:fill-box; transform-origin:center;
+    animation:ping 2s ease-out infinite}
+  @keyframes ping{0%{transform:scale(.7); opacity:.95} 100%{transform:scale(1.9); opacity:0}}
+  .pin rect{fill:var(--hi)}
+  .pin text{fill:#2A0F15; font:700 20px Inter,sans-serif; text-anchor:middle}
+  .pin path{fill:var(--hi)}
+  @media (prefers-reduced-motion:reduce){ .pulse{animation:none; opacity:.5; transform:scale(1.5)} }
+
+  .zoomov{position:fixed; inset:0; z-index:50; background:#0E0608; display:none; flex-direction:column}
+  .zoomov.on{display:flex}
+  .zoombar{display:flex; align-items:center; justify-content:space-between; padding:calc(12px + env(safe-area-inset-top)) 16px 10px;
+    font-family:Fraunces,Georgia,serif; font-style:italic; font-size:18px; color:var(--hi)}
+  .zoombar button{padding:9px 18px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2);
+    color:var(--text); font-family:Inter,sans-serif; font-style:normal; font-size:14px; cursor:pointer}
+  .zoomscroll{flex:1; overflow:auto; -webkit-overflow-scrolling:touch}
+  .zoomscroll svg{display:block; height:auto}
+
+  /* ---------- the evening (programme + menu) ---------- */
+  .evh{font-family:Fraunces,Georgia,serif; font-weight:500; font-size:36px; line-height:1.08; margin:22px 0 0; letter-spacing:-.01em; color:var(--display)}
+  .strict{margin:16px 0 0; padding:13px 16px; text-align:center; border-radius:16px;
+    border:1px solid color-mix(in srgb, var(--hi) 55%, transparent);
+    background:linear-gradient(180deg, color-mix(in srgb, var(--hi) 16%, transparent), color-mix(in srgb, var(--hi) 6%, transparent));
+    font-size:13px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--hi)}
+  .seg{display:grid; grid-template-columns:1fr 1fr; gap:4px; margin:18px 0 0; padding:4px;
+    border:1px solid var(--line); border-radius:999px; background:var(--surface)}
+  .seg button{padding:12px 8px; border:0; border-radius:999px; background:none; color:var(--muted);
+    font-family:inherit; font-size:15px; font-weight:600; cursor:pointer}
+  .seg button.on{background:linear-gradient(180deg, var(--accent), var(--accent-deep)); color:#fff; box-shadow:0 6px 18px var(--glow)}
+  .tl{list-style:none; margin:22px 0 0; padding:0; position:relative}
+  .tl::before{content:''; position:absolute; left:84px; top:8px; bottom:8px; width:1px;
+    background:linear-gradient(to bottom, transparent, var(--line) 4%, var(--line) 96%, transparent)}
+  .tl li{position:relative; display:grid; grid-template-columns:72px 1fr; column-gap:26px; padding:9px 0}
+  .tl li::before{content:''; position:absolute; left:80px; top:17px; width:9px; height:9px; border-radius:50%;
+    background:var(--bg); border:1.5px solid var(--hi); box-sizing:border-box}
+  .tl time{font-family:Fraunces,Georgia,serif; font-size:16.5px; color:var(--hi); text-align:right; padding-top:1px; line-height:1.25}
+  .tl p{margin:0; font-size:14.5px; line-height:1.5; color:var(--text)}
+  .tl li.hi p{font-weight:600}
+  .tl li.now{background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+    border-radius:12px}
+  .tl li.now::before{background:var(--hi); box-shadow:0 0 0 4px color-mix(in srgb, var(--hi) 28%, transparent), 0 0 16px var(--hi)}
+  .tl li.past{opacity:.5}
+  .tl .tag2{display:block; width:max-content; margin:0 0 5px; padding:2px 9px; border-radius:999px; font-size:10.5px; font-weight:700;
+    letter-spacing:.12em; text-transform:uppercase; background:var(--hi); color:#2A0F15}
+  .tl .tag2.nx{background:none; color:var(--hi); border:1px solid color-mix(in srgb, var(--hi) 55%, transparent)}
+  .menu{margin:22px 0 0; display:flex; flex-direction:column; gap:12px}
+  .course{border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:16px 17px 17px}
+  .course h3{margin:0; display:flex; align-items:center; gap:10px; font-family:Fraunces,Georgia,serif;
+    font-weight:500; font-size:21px; color:var(--hi)}
+  .course h3::after{content:''; flex:1; height:1px; background:linear-gradient(90deg, var(--line), transparent)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; padding:0; list-style:none}
+  .chips li{padding:8px 14px; border-radius:999px; font-size:14.5px; color:var(--text);
+    background:var(--surface-2); border:1px solid var(--line)}
+  .punct{text-align:center; font-family:Fraunces,Georgia,serif; font-style:italic; font-size:19px; color:var(--hi); margin:26px 0 0}
+
   footer{text-align:center; padding:30px 0 0; margin-top:auto}
   footer a{display:block; text-decoration:none; font-size:12px; line-height:1.9; color:var(--muted)}
   .tag{letter-spacing:.16em; text-transform:uppercase; font-size:10.5px}
@@ -191,6 +279,18 @@
         <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
         <div><b>The Highline Venue</b><span>Level 3/462 Chapel Rd, Bankstown NSW 2200</span></div>
       </div>
+    </div>
+
+
+    <div class="quick">
+      <button type="button" class="qcard" id="openProg">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+        <b>Programme</b><span>The order of the evening</span>
+      </button>
+      <button type="button" class="qcard" id="openMenu">
+        <svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M9 4c-1 1.2 1 2.2 0 3.6M13 3c-1 1.2 1 2.2 0 3.6M17 4c-1 1.2 1 2.2 0 3.6" transform="translate(-1 1)"/></svg>
+        <b>Food menu</b><span>What&rsquo;s being served</span>
+      </button>
     </div>
 
     <div class="cta-wrap">
@@ -240,6 +340,42 @@
   </div>
 </section>
 
+<!-- ====================== THE EVENING ====================== -->
+<section class="screen" id="evening">
+  <div class="sparkles"></div>
+  <div class="wrap">
+    <div class="topbar">
+      <button class="back" id="back2" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <span class="pill">The evening</span>
+    </div>
+
+    <h2 class="evh">The Royal Union</h2>
+    <p class="lead">Igbo Traditional Wedding of Christian &amp; Cristina<br>Saturday 5 December 2026 &middot; The Highline Venue</p>
+    <div class="strict">No African time &middot; Strictly 6:00 pm start</div>
+
+    <div class="seg" role="tablist">
+      <button type="button" class="on" id="tabP" role="tab" aria-selected="true">Programme</button>
+      <button type="button" id="tabM" role="tab" aria-selected="false">Food menu</button>
+    </div>
+
+    <ol class="tl" id="paneP"></ol>
+    <div class="menu" id="paneM" hidden></div>
+    <p class="punct">Punctuality is highly appreciated.</p>
+
+    <footer>
+      <a href="https://echolabsgroup.com" target="_blank" rel="noopener">Brought to you by ECHOLABSGROUP.COM</a>
+      <a class="tag" href="https://echolabsgroup.com" target="_blank" rel="noopener">Plugged In. Stage Ready.</a>
+    </footer>
+  </div>
+</section>
+
+<div class="zoomov" id="zoom" aria-hidden="true">
+  <div class="zoombar"><span id="zoomTitle">Room plan</span><button type="button" id="zoomClose">Close</button></div>
+  <div class="zoomscroll" id="zoomScroll"></div>
+</div>
+
 <script>
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbwQqwZbKwEyel1FTcvWmFy1uwdfU1U4wf3x5YhUcTjkl6C_GK5MFa6gJEV8xKMAEFCj/exec";
   var CLIENT = "christian-cristina-traditional";
@@ -248,14 +384,17 @@
   var input=$('q'), out=$('out'), go=$('go');
 
   /* ---- screen switching ---- */
+  var from='welcome', savedY=0;
   function show(name){
+    var cur = document.body.dataset.screen;
+    if(name==='evening'){ from=cur; savedY=window.scrollY||0; }
     document.body.dataset.screen = name;
-    window.scrollTo(0,0);
+    window.scrollTo(0, (cur==='evening' && name!=='evening') ? savedY : 0);
     if(hv){
-      if(name==='finder'){ hv.pause(); }
-      else { var q = hv.play(); if(q && q.catch) q.catch(function(){}); }
+      if(name==='welcome'){ var q = hv.play(); if(q && q.catch) q.catch(function(){}); }
+      else { hv.pause(); }
     }
-    if(name==='finder') setTimeout(function(){ input.focus(); }, 260);
+    if(name==='finder' && cur==='welcome') setTimeout(function(){ input.focus(); }, 260);
   }
   var hv = $('herovid');
   (function(){
@@ -278,6 +417,195 @@
 
   $('start').addEventListener('click', function(){ show('finder'); });
   $('back').addEventListener('click', function(){ show('welcome'); });
+  $('back2').addEventListener('click', function(){ show(from || 'welcome'); });
+  $('openProg').addEventListener('click', function(){ setTab('P'); show('evening'); });
+  $('openMenu').addEventListener('click', function(){ setTab('M'); show('evening'); });
+  $('tabP').addEventListener('click', function(){ setTab('P'); });
+  $('tabM').addEventListener('click', function(){ setTab('M'); });
+
+
+  /* ================= ROOM PLAN (The Highline Venue) =================
+     Coordinates are taken from the venue's floor plan. Main table is the front of the room. */
+  var ROUND = {1:[172,345],2:[172,420],3:[170,577],4:[170,652],5:[250,610],6:[250,535],7:[250,460],8:[250,382],9:[250,305],
+    10:[326,298],11:[326,498],12:[326,577],13:[326,652],14:[402,600],15:[402,522],
+    24:[683,530],25:[683,606],26:[757,650],27:[757,574],28:[757,497],29:[763,313],30:[835,317],31:[835,394],32:[835,470],
+    33:[835,545],34:[835,620],35:[910,652],36:[910,578],37:[910,425],38:[910,350]};
+  var LONG = {17:[383,311],16:[383,389],22:[665,311],23:[665,389],18:[458,500],19:[458,578],21:[594,500],20:[594,578]};
+  var LW=38, LH=77;
+  var TAGS = {18:'Bridal party table', 19:'Bridal party table', 35:'Dancers\u2019 table'};
+  var FOOD = [[138,473],[310,354],[748,362],[922,473]];
+  var LANDMARKS = [
+    ['the dance floor',[541,386]], ['the main table',[543,255]], ['the DJ / band stage',[792,248]],
+    ['a food station',[152,502]], ['a food station',[324,383]], ['a food station',[762,391]], ['a food station',[936,502]],
+    ['the wishing well',[633,726]], ['the crew table',[910,272]]
+  ];
+  var VB = {x:100, y:180, w:875, h:575};
+
+  function tableKey(t){
+    var m = /^\s*(?:table\s*)?(\d{1,2})\s*$/i.exec(String(t==null?'':t));
+    if(!m) return null;
+    var n = +m[1];
+    return (ROUND[n] || LONG[n]) ? n : null;
+  }
+  function centre(n){
+    if(ROUND[n]) return ROUND[n];
+    var p = LONG[n]; return [p[0]+LW/2, p[1]+LH/2];
+  }
+  function whereText(n){
+    var c = centre(n), best=null, bd=1e9;
+    LANDMARKS.forEach(function(l){ var d=Math.hypot(c[0]-l[1][0], c[1]-l[1][1]); if(d<bd){bd=d; best=l[0];} });
+    var side = c[0]<400 ? 'Left side' : (c[0]>690 ? 'Right side' : 'Centre');
+    var dep  = c[1]<400 ? 'towards the main table' : (c[1]>570 ? 'towards the wishing well' : 'mid-room');
+    return (TAGS[n] ? TAGS[n]+' \u00b7 ' : '')+side+' of the room, '+dep+', near '+best;
+  }
+
+  function mapSvg(n){
+    var o = [];
+    o.push('<svg viewBox="'+VB.x+' '+VB.y+' '+VB.w+' '+VB.h+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Room plan showing table '+n+'">');
+    o.push('<rect class="rm-wall" x="118" y="200" width="845" height="545" rx="6"/>');
+    // doors
+    [[258,296],[420,458],[660,698],[818,856]].forEach(function(d){ o.push('<line class="rm-door" x1="'+d[0]+'" y1="200" x2="'+d[1]+'" y2="200"/>'); });
+    [[218,270],[516,568],[816,868]].forEach(function(d){ o.push('<line class="rm-door" x1="'+d[0]+'" y1="745" x2="'+d[1]+'" y2="745"/>'); });
+    // furniture
+    o.push('<rect class="rm-main" x="463" y="234" width="159" height="42" rx="4"/><text class="rm-lbl" x="542" y="259">MAIN TABLE</text>');
+    o.push('<rect class="rm-dash" x="231" y="241" width="119" height="19" rx="3"/><text class="rm-lbl" x="290" y="254" style="font-size:9px">PROJECTOR</text>');
+    o.push('<rect class="rm-fur" x="738" y="232" width="108" height="33" rx="4"/><text class="rm-lbl" x="792" y="246" style="font-size:9.5px">DJ / BAND</text><text class="rm-lbl" x="792" y="258" style="font-size:9.5px">STAGE</text>');
+    o.push('<rect class="rm-fur" x="445" y="290" width="193" height="193" rx="6"/><text class="rm-lbl big" x="541" y="392" style="opacity:.55">DANCE FLOOR</text>');
+    o.push('<text class="rm-lbl big" x="543" y="283">CAKE</text>');
+    FOOD.forEach(function(f){ o.push('<rect class="rm-fur" x="'+f[0]+'" y="'+f[1]+'" width="28" height="59" rx="3"/><text class="rm-lbl" transform="translate('+(f[0]+14)+' '+(f[1]+30)+') rotate(-90)" dy=".35em" style="font-size:9px">FOOD</text>'); });
+    o.push('<text class="rm-lbl" x="633" y="728">WISHING WELL + TRESTLE</text>');
+    // crew table
+    o.push(chairsTable(910,272,'CREW',false,true));
+    // tables
+    var k;
+    for(k in ROUND){ if(+k!==n) o.push(chairsTable(ROUND[k][0], ROUND[k][1], k, false)); }
+    for(k in LONG){ if(+k!==n) o.push(longTable(LONG[k][0], LONG[k][1], k, false)); }
+    // highlighted table last (on top)
+    var c = centre(n);
+    var py = c[1] < 300 ? c[1]+(LONG[n]?LH/2+30:62) : c[1]-(LONG[n]?LH/2+14:50);
+    o.push('<circle class="pulse" cx="'+c[0]+'" cy="'+c[1]+'" r="'+(LONG[n]?52:40)+'"/>');
+    o.push(ROUND[n] ? chairsTable(c[0],c[1],n,true) : longTable(LONG[n][0],LONG[n][1],n,true));
+    var up = c[1] < 300;
+    o.push('<g class="pin"><rect x="'+(c[0]-52)+'" y="'+(py-19)+'" width="104" height="34" rx="17"/>'+
+           '<path d="M'+(c[0]-8)+' '+(up?py-18:py+14)+' L'+c[0]+' '+(up?py-27:py+23)+' L'+(c[0]+8)+' '+(up?py-18:py+14)+' Z"/>'+
+           '<text x="'+c[0]+'" y="'+(py+5)+'">Table '+n+'</text></g>');
+    o.push('</svg>');
+    return o.join('');
+  }
+  function chairsTable(cx,cy,label,hl,crew){
+    var g = '<g'+(hl?' class="hl"':'')+'>';
+    for(var i=0;i<10;i++){
+      var a = i*Math.PI/5;
+      g += '<circle class="ch" cx="'+(cx+Math.cos(a)*30).toFixed(1)+'" cy="'+(cy+Math.sin(a)*30).toFixed(1)+'" r="5.5"/>';
+    }
+    g += '<circle class="tb" cx="'+cx+'" cy="'+cy+'" r="21"/>'+
+         '<text class="tx'+(crew?' sm':'')+'" x="'+cx+'" y="'+cy+'" dy=".35em">'+label+'</text></g>';
+    return g;
+  }
+  function longTable(x,y,label,hl){
+    return '<g'+(hl?' class="hl"':'')+'><rect class="tb" x="'+x+'" y="'+y+'" width="'+LW+'" height="'+LH+'" rx="4"/>'+
+           '<text class="tx" x="'+(x+LW/2)+'" y="'+(y+LH/2)+'" dy=".35em">'+label+'</text></g>';
+  }
+  function mapBlock(n){
+    return '<div class="mapbox" id="mapbox" role="button" aria-label="Enlarge room plan">'+
+      '<p class="maphead">Where to find it</p>'+mapSvg(n)+
+      '<p class="where">'+esc(whereText(n))+'</p>'+
+      '<p class="zoomhint">Tap the plan to enlarge</p></div>';
+  }
+  function openZoom(n){
+    var z=$('zoom'), sc=$('zoomScroll');
+    var vw = Math.max(document.documentElement.clientWidth, 320);
+    var w = Math.max(900, Math.round(vw*2.4));
+    sc.innerHTML = mapSvg(n);
+    var svg = sc.firstChild; svg.style.width = w+'px';
+    $('zoomTitle').textContent = 'Table '+n+' · The Highline Venue';
+    z.classList.add('on'); z.setAttribute('aria-hidden','false');
+    var c = centre(n), k = w/VB.w;
+    sc.scrollLeft = Math.max(0, (c[0]-VB.x)*k - sc.clientWidth/2);
+    sc.scrollTop  = Math.max(0, (c[1]-VB.y)*k - sc.clientHeight/2);
+  }
+  function closeZoom(){ var z=$('zoom'); z.classList.remove('on'); z.setAttribute('aria-hidden','true'); $('zoomScroll').innerHTML=''; }
+  $('zoomClose').addEventListener('click', closeZoom);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeZoom(); });
+
+  /* ================= PROGRAMME + MENU ================= */
+  var PROG = [
+    ['Prior to 6:00 pm', 1020, 'Guest arrival and traditional drummers’ welcome performance.'],
+    ['6:00 pm', 1080, 'MC welcome remarks and housekeeping announcements.'],
+    ['6:05 pm', 1085, 'Opening prayer.'],
+    ['6:10 pm', 1090, 'Introduction of both families and presentation of the kola nut.'],
+    ['6:20 pm', 1100, 'Grand entrance of Christian and his groomsmen.', 1],
+    ['6:35 pm', 1115, 'Cristina’s first royal entrance.', 1],
+    ['6:45 pm', 1125, 'Traditional drummers’ second performance during Cristina’s outfit change.'],
+    ['7:00 pm', 1140, 'Cristina’s second entrance – traditional egg-selling ceremony accompanied by four ladies.', 1],
+    ['7:20 pm', 1160, 'Cristina’s third entrance – traditional wine-carrying ceremony (Igba Nkwu), accompanied by her ladies in search of Christian.', 1],
+    ['7:35 pm', 1175, 'Presentation of the couple to the elders and traditional blessings.'],
+    ['7:45 pm', 1185, 'Dinner service commences and continues alongside the evening’s programme. Music, dancing and guest entertainment during Cristina’s outfit change.'],
+    ['7:50 pm', 1190, 'Couple seated at the royal high table, dinner service for the couple and background music.'],
+    ['8:00 pm', 1200, 'Speeches from three designated elders.'],
+    ['8:15 pm', 1215, 'Traditional ladies’ cultural dance performance.'],
+    ['8:35 pm', 1235, 'Cake-cutting ceremony.', 1],
+    ['8:50 pm', 1250, 'Christian and Cristina’s first dance.', 1],
+    ['9:15 pm', 1275, 'Dance floor opens – celebrations with family and friends.', 1],
+    ['10:00 pm', 1320, 'Closing prayer.'],
+    ['10:10 pm', 1330, 'Final dance and farewell celebrations.'],
+    ['10:45 pm', 1365, 'Celebration officially concludes.']
+  ];
+  var MENU = [
+    ['Starters', ['Nkwobi','Asun','Goat Pepper Soup']],
+    ['Main Courses', ['Jollof Rice','Fried Rice','Local Rice']],
+    ['Sides', ['Gizdodo','Moi Moi']],
+    ['Soups', ['Oha Soup','Vegetable Soup','Bitter Leaf Soup']],
+    ['Swallow', ['Pounded Yam','Semolina']],
+    ['Proteins', ['Fish','Chicken','Turkey','Fried Meats','Pepper Meat Stew','Suya']]
+  ];
+  var END_MIN = 1365;
+  var pEl=$('paneP'), mEl=$('paneM');
+
+  pEl.innerHTML = PROG.map(function(r,i){
+    return '<li data-i="'+i+'"'+(r[3]?' class="hi"':'')+'><time>'+esc(r[0])+'</time><p>'+esc(r[2])+'</p></li>';
+  }).join('');
+  mEl.innerHTML = MENU.map(function(c){
+    return '<div class="course"><h3>'+esc(c[0])+'</h3><ul class="chips">'+
+      c[1].map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul></div>';
+  }).join('');
+  $('evening').querySelector('.sparkles').innerHTML = $('welcome').querySelector('.sparkles').innerHTML;
+
+  function setTab(t){
+    var p = t==='P';
+    pEl.hidden = !p; mEl.hidden = p;
+    $('tabP').classList.toggle('on', p); $('tabM').classList.toggle('on', !p);
+    $('tabP').setAttribute('aria-selected', p); $('tabM').setAttribute('aria-selected', !p);
+  }
+
+  /* Highlights "happening now" and "up next" on the night itself (Sydney time).
+     Add ?t=19:30 to the address to preview it. */
+  function sydneyNow(){
+    var f = /[?&]t=(\d{1,2}):(\d{2})/.exec(location.search);
+    if(f) return {date:'2026-12-05', min:(+f[1])*60+(+f[2])};
+    try{
+      var p = new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit',
+        hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()), o={};
+      p.forEach(function(x){o[x.type]=x.value;});
+      return {date:o.year+'-'+o.month+'-'+o.day, min:(+o.hour)*60+(+o.minute)};
+    }catch(e){ return null; }
+  }
+  function markNow(){
+    var n = sydneyNow(), lis = pEl.children;
+    for(var i=0;i<lis.length;i++){
+      lis[i].classList.remove('now','past');
+      var t = lis[i].querySelector('.tag2'); if(t) t.parentNode.removeChild(t);
+    }
+    if(!n || n.date!=='2026-12-05' || n.min<PROG[0][1]) return;
+    var cur=-1;
+    for(var j=0;j<PROG.length;j++){ if(PROG[j][1]<=n.min) cur=j; }
+    if(n.min>=END_MIN){ for(var a=0;a<lis.length;a++) lis[a].classList.add('past'); return; }
+    for(var b=0;b<cur;b++) lis[b].classList.add('past');
+    lis[cur].classList.add('now');
+    lis[cur].querySelector('p').insertAdjacentHTML('afterbegin','<span class="tag2">Happening now</span>');
+    if(lis[cur+1]) lis[cur+1].querySelector('p').insertAdjacentHTML('afterbegin','<span class="tag2 nx">Up next</span>');
+  }
+  markNow(); setInterval(markNow, 60000);
 
   function esc(s){return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
   var again=function(){return '<button type="button" class="again" id="again">Search again</button>';};
@@ -298,8 +626,16 @@
     if(m.checkedIn) ciHtml = doneHtml(m.checkedInAt);
     else if(m.row)  ciHtml = '<button type="button" class="checkin" id="ci">Check in</button>';
 
-    out.innerHTML = '<div class="result show"><p class="who">'+esc(m.name)+'</p>'+tableHtml+ciHtml+'</div>'+again();
+    var key = tableKey(m.table);
+    var mapHtml = key ? mapBlock(key) : '';
+    if(!key && m.table && /^\s*(?:table\s*)?\d{1,2}\s*$/i.test(String(m.table)))
+      mapHtml = '<p class="note">Please ask a host to point you to your table on the night.</p>';
+    var evHtml = '<button type="button" class="again" id="evLink">See the programme &amp; food menu</button>';
+
+    out.innerHTML = '<div class="result show"><p class="who">'+esc(m.name)+'</p>'+tableHtml+mapHtml+ciHtml+'</div>'+evHtml+again();
     bindAgain();
+    var mb = $('mapbox'); if(mb) mb.addEventListener('click', function(){ openZoom(key); });
+    var el = $('evLink'); if(el) el.addEventListener('click', function(){ setTab('P'); show('evening'); });
     var ci = $('ci');
     if(ci) ci.addEventListener('click', function(){ checkIn(m, ci); });
   }
