@@ -430,18 +430,19 @@
     10:[326,298],11:[326,498],12:[326,577],13:[326,652],14:[402,600],15:[402,522],
     24:[683,530],25:[683,606],26:[757,650],27:[757,574],28:[757,497],29:[763,313],30:[835,317],31:[835,394],32:[835,470],
     33:[835,545],34:[835,620],35:[910,652],36:[910,578],37:[910,425],38:[910,350],
-    /* added late, both on the left side so the right stays as planned */
-    39:[172,268],40:[402,678]};
+    /* 39 and 40 follow 38 up the right-hand side */
+    39:[910,272],40:[835,240]};
+  var CREW = [683,672];
   var LONG = {17:[383,311],16:[383,389],22:[665,311],23:[665,389],18:[458,500],19:[458,578],21:[594,500],20:[594,578]};
   var LW=38, LH=77;
   var TAGS = {18:'Bridal party table', 19:'Bridal party table', 35:'Dancers\u2019 table'};
   var FOOD = [[138,473],[310,354],[748,362],[922,473]];
   var LANDMARKS = [
-    ['the dance floor',[541,386]], ['the main table',[543,255]], ['the DJ / band stage',[792,248]],
+    ['the dance floor',[541,386]], ['the main table',[543,255]], ['the DJ / band stage',[737,248]],
     ['a food station',[152,502]], ['a food station',[324,383]], ['a food station',[762,391]], ['a food station',[936,502]],
-    ['the wishing well',[633,726]], ['the crew table',[910,272]]
+    ['the wishing well',[633,726]], ['the crew table',[683,672]]
   ];
-  var VB = {x:100, y:180, w:875, h:575};
+  var VB = {x:100, y:150, w:875, h:605};
 
   function tableKey(t){
     var m = /^\s*(?:table\s*)?(\d{1,2})\s*$/i.exec(String(t==null?'':t));
@@ -455,11 +456,9 @@
   }
   function whereText(n){
     var c = centre(n), best=null, bd=1e9;
-    var NEAR = {39:'the projector'};
     LANDMARKS.forEach(function(l){ var d=Math.hypot(c[0]-l[1][0], c[1]-l[1][1]); if(d<bd){bd=d; best=l[0];} });
     var side = c[0]<400 ? 'Left side' : (c[0]>690 ? 'Right side' : 'Centre');
     var dep  = c[1]<400 ? 'towards the main table' : (c[1]>570 ? 'towards the wishing well' : 'mid-room');
-    if(NEAR[n]) best = NEAR[n];
     var nearTxt = (best==='the wishing well' && c[1]>570) ? '' : ', near '+best;
     return (TAGS[n] ? TAGS[n]+' \u00b7 ' : '')+side+' of the room, '+dep+nearTxt;
   }
@@ -474,20 +473,20 @@
     // furniture
     o.push('<rect class="rm-main" x="463" y="234" width="159" height="42" rx="4"/><text class="rm-lbl" x="542" y="259">MAIN TABLE</text>');
     o.push('<rect class="rm-dash" x="231" y="241" width="119" height="19" rx="3"/><text class="rm-lbl" x="290" y="254" style="font-size:9px">PROJECTOR</text>');
-    o.push('<rect class="rm-fur" x="738" y="232" width="108" height="33" rx="4"/><text class="rm-lbl" x="792" y="246" style="font-size:9.5px">DJ / BAND</text><text class="rm-lbl" x="792" y="258" style="font-size:9.5px">STAGE</text>');
+    o.push('<rect class="rm-fur" x="683" y="232" width="108" height="33" rx="4"/><text class="rm-lbl" x="737" y="246" style="font-size:9.5px">DJ / BAND</text><text class="rm-lbl" x="737" y="258" style="font-size:9.5px">STAGE</text>');
     o.push('<rect class="rm-fur" x="445" y="290" width="193" height="193" rx="6"/><text class="rm-lbl big" x="541" y="392" style="opacity:.55">DANCE FLOOR</text>');
     o.push('<text class="rm-lbl big" x="543" y="283">CAKE</text>');
     FOOD.forEach(function(f){ o.push('<rect class="rm-fur" x="'+f[0]+'" y="'+f[1]+'" width="28" height="59" rx="3"/><text class="rm-lbl" transform="translate('+(f[0]+14)+' '+(f[1]+30)+') rotate(-90)" dy=".35em" style="font-size:9px">FOOD</text>'); });
     o.push('<text class="rm-lbl" x="633" y="728">WISHING WELL + TRESTLE</text>');
     // crew table
-    o.push(chairsTable(910,272,'CREW',false,true));
+    o.push(chairsTable(CREW[0],CREW[1],'CREW',false,true));
     // tables
     var k;
     for(k in ROUND){ if(+k!==n) o.push(chairsTable(ROUND[k][0], ROUND[k][1], k, false)); }
     for(k in LONG){ if(+k!==n) o.push(longTable(LONG[k][0], LONG[k][1], k, false)); }
     // highlighted table last (on top)
     var c = centre(n);
-    var below = c[1] < 300 || c[1] > 640;
+    var below = c[1] > 640;
     var py = below ? c[1]+(LONG[n]?LH/2+30:60) : c[1]-(LONG[n]?LH/2+14:50);
     o.push('<circle class="pulse" cx="'+c[0]+'" cy="'+c[1]+'" r="'+(LONG[n]?52:40)+'"/>');
     o.push(ROUND[n] ? chairsTable(c[0],c[1],n,true) : longTable(LONG[n][0],LONG[n][1],n,true));
