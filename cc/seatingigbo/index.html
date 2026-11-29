@@ -429,7 +429,9 @@
   var ROUND = {1:[172,345],2:[172,420],3:[170,577],4:[170,652],5:[250,610],6:[250,535],7:[250,460],8:[250,382],9:[250,305],
     10:[326,298],11:[326,498],12:[326,577],13:[326,652],14:[402,600],15:[402,522],
     24:[683,530],25:[683,606],26:[757,650],27:[757,574],28:[757,497],29:[763,313],30:[835,317],31:[835,394],32:[835,470],
-    33:[835,545],34:[835,620],35:[910,652],36:[910,578],37:[910,425],38:[910,350]};
+    33:[835,545],34:[835,620],35:[910,652],36:[910,578],37:[910,425],38:[910,350],
+    /* added late, both on the left side so the right stays as planned */
+    39:[172,268],40:[402,678]};
   var LONG = {17:[383,311],16:[383,389],22:[665,311],23:[665,389],18:[458,500],19:[458,578],21:[594,500],20:[594,578]};
   var LW=38, LH=77;
   var TAGS = {18:'Bridal party table', 19:'Bridal party table', 35:'Dancers\u2019 table'};
@@ -453,10 +455,13 @@
   }
   function whereText(n){
     var c = centre(n), best=null, bd=1e9;
+    var NEAR = {39:'the projector'};
     LANDMARKS.forEach(function(l){ var d=Math.hypot(c[0]-l[1][0], c[1]-l[1][1]); if(d<bd){bd=d; best=l[0];} });
     var side = c[0]<400 ? 'Left side' : (c[0]>690 ? 'Right side' : 'Centre');
     var dep  = c[1]<400 ? 'towards the main table' : (c[1]>570 ? 'towards the wishing well' : 'mid-room');
-    return (TAGS[n] ? TAGS[n]+' \u00b7 ' : '')+side+' of the room, '+dep+', near '+best;
+    if(NEAR[n]) best = NEAR[n];
+    var nearTxt = (best==='the wishing well' && c[1]>570) ? '' : ', near '+best;
+    return (TAGS[n] ? TAGS[n]+' \u00b7 ' : '')+side+' of the room, '+dep+nearTxt;
   }
 
   function mapSvg(n){
@@ -482,10 +487,11 @@
     for(k in LONG){ if(+k!==n) o.push(longTable(LONG[k][0], LONG[k][1], k, false)); }
     // highlighted table last (on top)
     var c = centre(n);
-    var py = c[1] < 300 ? c[1]+(LONG[n]?LH/2+30:62) : c[1]-(LONG[n]?LH/2+14:50);
+    var below = c[1] < 300 || c[1] > 640;
+    var py = below ? c[1]+(LONG[n]?LH/2+30:60) : c[1]-(LONG[n]?LH/2+14:50);
     o.push('<circle class="pulse" cx="'+c[0]+'" cy="'+c[1]+'" r="'+(LONG[n]?52:40)+'"/>');
     o.push(ROUND[n] ? chairsTable(c[0],c[1],n,true) : longTable(LONG[n][0],LONG[n][1],n,true));
-    var up = c[1] < 300;
+    var up = below;
     o.push('<g class="pin"><rect x="'+(c[0]-52)+'" y="'+(py-19)+'" width="104" height="34" rx="17"/>'+
            '<path d="M'+(c[0]-8)+' '+(up?py-18:py+14)+' L'+c[0]+' '+(up?py-27:py+23)+' L'+(c[0]+8)+' '+(up?py-18:py+14)+' Z"/>'+
            '<text x="'+c[0]+'" y="'+(py+5)+'">Table '+n+'</text></g>');
