@@ -251,6 +251,12 @@
   .course h3{margin:0; display:flex; align-items:center; gap:10px; font-family:Fraunces,Georgia,serif;
     font-weight:500; font-size:21px; color:var(--hi)}
   .course h3::after{content:''; flex:1; height:1px; background:linear-gradient(90deg, var(--line), transparent)}
+  .dishes{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0 0; padding:0; list-style:none}
+  .dish{border-radius:12px; overflow:hidden; background:var(--surface-2); border:1px solid var(--line)}
+  .dish img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover; background:var(--surface)}
+  .dish b{display:block; padding:8px 10px 0; font-weight:600; font-size:14.5px; color:var(--text)}
+  .dish span{display:block; padding:2px 10px 10px; font-size:12px; line-height:1.4; color:var(--muted)}
+  .menu-note{margin:2px 2px 0; font-size:12px; line-height:1.5; color:var(--muted); text-align:center}
   .chips{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; padding:0; list-style:none}
   .chips li{padding:8px 14px; border-radius:999px; font-size:14.5px; color:var(--text);
     background:var(--surface-2); border:1px solid var(--line)}
@@ -597,12 +603,12 @@
     ['10:45 pm', 1365, 'Celebration officially concludes.']
   ];
   var MENU = [
-    ['Starters', ['Nkwobi','Asun','Goat Pepper Soup']],
-    ['Main Courses', ['Jollof Rice','Fried Rice','Local Rice']],
-    ['Sides', ['Gizdodo','Moi Moi']],
-    ['Soups', ['Oha Soup','Vegetable Soup','Bitter Leaf Soup']],
-    ['Swallow', ['Pounded Yam','Semolina']],
-    ['Proteins', ['Fish','Chicken','Turkey','Fried Meats','Pepper Meat Stew','Suya']]
+    ['Starters', [['Nkwobi','nkwobi','Cow foot, palm oil, utazi leaves, onions and spices.'],['Asun','asun','Grilled goat meat, hot peppers and onions.'],['Goat Pepper Soup','goat-pepper-soup','Goat meat, pepper soup spices, chilli and herbs.']]],
+    ['Main Courses', [['Jollof Rice','jollof-rice','Rice, tomatoes, red peppers, onions and spices.'],['Fried Rice','fried-rice','Rice, carrots, peas, sweetcorn and seasoning.'],['Local Rice','local-rice','Typically rice, palm oil, peppers, onions and crayfish; style varies.']]],
+    ['Sides', [['Gizdodo','gizdodo','Chicken gizzards, fried plantain, peppers and onions.'],['Moi Moi','moi-moi','Steamed bean pudding made with peeled beans, peppers, onions and oil.']]],
+    ['Soups', [['Oha Soup','oha-soup','Oha leaves, cocoyam thickener, palm oil, meat and stockfish.'],['Vegetable Soup','vegetable-soup','Leafy greens, palm oil, peppers, meat or fish.'],['Bitter Leaf Soup','bitter-leaf-soup','Bitter leaves, cocoyam, palm oil, meat and dried fish.']]],
+    ['Swallow', [['Pounded Yam','pounded-yam','Yam, pounded into a smooth, soft dough.'],['Semolina','semolina','Semolina (wheat) and water, cooked into a soft dough.']]],
+    ['Proteins', [['Fish','fish','Fish, peppers, onions and seasoning; preparation varies.'],['Chicken','chicken','Chicken, spices, onions and oil.'],['Turkey','turkey','Turkey, peppers, spices and oil.'],['Fried Meats','fried-meats','Assorted meats, seasoning and oil.'],['Pepper Meat Stew','pepper-meat-stew','Meat, tomatoes, hot peppers, onions and oil.'],['Suya','suya','Grilled meat, ground peanuts, chilli, ginger and spices.']]]
   ];
   var END_MIN = 1365;
   var pEl=$('paneP'), mEl=$('paneM');
@@ -611,9 +617,9 @@
     return '<li data-i="'+i+'"'+(r[3]?' class="hi"':'')+'><time>'+esc(r[0])+'</time><p>'+esc(r[2])+'</p></li>';
   }).join('');
   mEl.innerHTML = MENU.map(function(c){
-    return '<div class="course"><h3>'+esc(c[0])+'</h3><ul class="chips">'+
-      c[1].map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul></div>';
-  }).join('');
+    return '<div class="course"><h3>'+esc(c[0])+'</h3><ul class="dishes">'+
+      c[1].map(function(d){return '<li class="dish"><img src="food/'+d[1]+'.jpg" alt="'+esc(d[0])+'" loading="lazy" decoding="async"><b>'+esc(d[0])+'</b><span>'+esc(d[2])+'</span></li>';}).join('')+'</ul></div>';
+  }).join('') + '<p class="menu-note">Typical ingredients only; please confirm ingredients and allergens with the caterer. Photos are AI-generated references; actual dishes and presentation may vary.</p>';
   $('evening').querySelector('.sparkles').innerHTML = $('welcome').querySelector('.sparkles').innerHTML;
 
   function setTab(t){
