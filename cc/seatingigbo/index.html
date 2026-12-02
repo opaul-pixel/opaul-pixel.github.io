@@ -619,7 +619,7 @@
   mEl.innerHTML = MENU.map(function(c){
     return '<div class="course"><h3>'+esc(c[0])+'</h3><ul class="dishes">'+
       c[1].map(function(d){return '<li class="dish"><img src="food/'+d[1]+'.jpg" alt="'+esc(d[0])+'" loading="lazy" decoding="async"><b>'+esc(d[0])+'</b><span>'+esc(d[2])+'</span></li>';}).join('')+'</ul></div>';
-  }).join('') + '<p class="menu-note">Typical ingredients only; please confirm ingredients and allergens with the caterer. Photos are AI-generated references; actual dishes and presentation may vary.</p>';
+  }).join('') + '<p class="menu-note">Typical ingredients only; please confirm ingredients and allergens with the caterer. Photos are for reference; actual dishes and presentation may vary.</p>';
   $('evening').querySelector('.sparkles').innerHTML = $('welcome').querySelector('.sparkles').innerHTML;
 
   function setTab(t){
