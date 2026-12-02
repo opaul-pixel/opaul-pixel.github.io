@@ -165,6 +165,22 @@
   .qcard b{display:block; font-family:Fraunces,Georgia,serif; font-weight:500; font-size:19px; letter-spacing:-.005em}
   .qcard span{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
 
+
+  /* ---------- gifts ---------- */
+  .qcard.wide{grid-column:1/-1}
+  .gift{margin:22px 0 0}
+  .gift .gmsg{font-size:15px; line-height:1.55; color:var(--text); margin:0 0 16px}
+  .gift .gbox{border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); overflow:hidden}
+  .gift .grow{display:flex; align-items:center; gap:12px; padding:14px 16px}
+  .gift .grow + .grow{border-top:1px solid var(--line)}
+  .gift .grow div{flex:1; min-width:0}
+  .gift .grow small{display:block; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+  .gift .grow b{display:block; font-weight:600; font-size:17px; letter-spacing:.02em; margin-top:2px; word-break:break-word}
+  .gift .cp{flex:none; padding:9px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface-2);
+    color:var(--hi); font-family:inherit; font-size:13px; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .gift .cp:active{transform:scale(.96)}
+  .gift .gthanks{font-size:14px; line-height:1.55; color:var(--muted); margin:16px 0 0}
+
   /* ---------- room map ---------- */
   .mapbox{margin:22px -10px 0; padding:14px 8px 12px; border:1px solid var(--line); border-radius:18px;
     background:rgba(0,0,0,.22); text-align:center; cursor:zoom-in; -webkit-tap-highlight-color:transparent}
@@ -209,7 +225,7 @@
     border:1px solid color-mix(in srgb, var(--hi) 55%, transparent);
     background:linear-gradient(180deg, color-mix(in srgb, var(--hi) 16%, transparent), color-mix(in srgb, var(--hi) 6%, transparent));
     font-size:13px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--hi)}
-  .seg{display:grid; grid-template-columns:1fr 1fr; gap:4px; margin:18px 0 0; padding:4px;
+  .seg{display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px; margin:18px 0 0; padding:4px;
     border:1px solid var(--line); border-radius:999px; background:var(--surface)}
   .seg button{padding:12px 8px; border:0; border-radius:999px; background:none; color:var(--muted);
     font-family:inherit; font-size:15px; font-weight:600; cursor:pointer}
@@ -291,6 +307,10 @@
         <svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M9 4c-1 1.2 1 2.2 0 3.6M13 3c-1 1.2 1 2.2 0 3.6M17 4c-1 1.2 1 2.2 0 3.6" transform="translate(-1 1)"/></svg>
         <b>Food menu</b><span>What&rsquo;s being served</span>
       </button>
+      <button type="button" class="qcard wide" id="openGift">
+        <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8"/><path d="M12 8c-1.5-3-5-3.5-5-1.2 0 1.6 2.4 1.2 5 1.2zM12 8c1.5-3 5-3.5 5-1.2 0 1.6-2.4 1.2-5 1.2z"/></svg>
+        <b>Wedding gifts</b><span>For those who wish to bless the couple</span>
+      </button>
     </div>
 
     <div class="cta-wrap">
@@ -358,10 +378,21 @@
     <div class="seg" role="tablist">
       <button type="button" class="on" id="tabP" role="tab" aria-selected="true">Programme</button>
       <button type="button" id="tabM" role="tab" aria-selected="false">Food menu</button>
+      <button type="button" id="tabG" role="tab" aria-selected="false">Gifts</button>
     </div>
 
     <ol class="tl" id="paneP"></ol>
     <div class="menu" id="paneM" hidden></div>
+    <div class="gift" id="paneG" hidden>
+      <p class="gmsg">For those who wish to bless us with a wedding gift, please find our account details below.</p>
+      <div class="gbox">
+        <div class="grow"><div><small>Account name</small><b>Christian Ekwerike</b></div><button type="button" class="cp" data-v="Christian Ekwerike">Copy</button></div>
+        <div class="grow"><div><small>BSB</small><b>062174</b></div><button type="button" class="cp" data-v="062174">Copy</button></div>
+        <div class="grow"><div><small>Account number</small><b>10506597</b></div><button type="button" class="cp" data-v="10506597">Copy</button></div>
+        <div class="grow"><div><small>PayID (mobile)</small><b>0421 108 953</b></div><button type="button" class="cp" data-v="0421108953">Copy</button></div>
+      </div>
+      <p class="gthanks">Your love, prayers, generosity and support mean so much to us. We sincerely appreciate every gesture of kindness. May God continue to bless you abundantly.</p>
+    </div>
     <p class="punct">Punctuality is highly appreciated.</p>
 
     <footer>
@@ -422,6 +453,8 @@
   $('openMenu').addEventListener('click', function(){ setTab('M'); show('evening'); });
   $('tabP').addEventListener('click', function(){ setTab('P'); });
   $('tabM').addEventListener('click', function(){ setTab('M'); });
+  $('tabG').addEventListener('click', function(){ setTab('G'); });
+  $('openGift').addEventListener('click', function(){ setTab('G'); show('evening'); });
 
 
   /* ================= ROOM PLAN (The Highline Venue) =================
@@ -583,11 +616,25 @@
   $('evening').querySelector('.sparkles').innerHTML = $('welcome').querySelector('.sparkles').innerHTML;
 
   function setTab(t){
-    var p = t==='P';
-    pEl.hidden = !p; mEl.hidden = p;
-    $('tabP').classList.toggle('on', p); $('tabM').classList.toggle('on', !p);
-    $('tabP').setAttribute('aria-selected', p); $('tabM').setAttribute('aria-selected', !p);
+    var p = t==='P', m = t==='M', g = t==='G';
+    pEl.hidden = !p; mEl.hidden = !m; $('paneG').hidden = !g;
+    [['P','tabP',p],['M','tabM',m],['G','tabG',g]].forEach(function(x){
+      $(x[1]).classList.toggle('on', x[2]); $(x[1]).setAttribute('aria-selected', x[2]);
+    });
   }
+  Array.prototype.forEach.call(document.querySelectorAll('.gift .cp'), function(b){
+    b.addEventListener('click', function(){
+      var v=b.getAttribute('data-v');
+      function ok(){ b.textContent='Copied'; setTimeout(function(){ b.textContent='Copy'; }, 1600); }
+      function fb(){
+        var ta=document.createElement('textarea'); ta.value=v; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); ok(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(v).then(ok, fb); } else { fb(); }
+    });
+  });
 
   /* Highlights "happening now" and "up next" on the night itself (Sydney time).
      Add ?t=19:30 to the address to preview it. */
