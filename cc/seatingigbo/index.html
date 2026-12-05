@@ -262,6 +262,10 @@
     background:var(--surface-2); border:1px solid var(--line)}
   .punct{text-align:center; font-family:Fraunces,Georgia,serif; font-style:italic; font-size:19px; color:var(--hi); margin:26px 0 0}
 
+  .nav{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .nav a{display:inline-block; padding:8px 10px; border:1px solid var(--line); border-radius:999px; background:var(--surface-2);
+    color:var(--hi); font-size:12.5px; font-weight:500; text-decoration:none; white-space:nowrap; -webkit-tap-highlight-color:transparent}
+  .nav a:active{transform:scale(.96)}
   footer{text-align:center; padding:30px 0 0; margin-top:auto}
   footer a{display:block; text-decoration:none; font-size:12px; line-height:1.9; color:var(--muted)}
   .tag{letter-spacing:.16em; text-transform:uppercase; font-size:10.5px}
@@ -299,7 +303,7 @@
       </div>
       <div class="row">
         <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        <div><b>The Highline Venue</b><span>Level 3/462 Chapel Rd, Bankstown NSW 2200</span></div>
+        <div><b>The Highline Venue</b><span>Level 3/462 Chapel Rd, Bankstown NSW 2200</span><div class="nav" aria-label="Get directions"><a href="https://waze.com/ul?q=The%20Highline%20Venue%2C%20Level%203%2F462%20Chapel%20Rd%2C%20Bankstown%20NSW%202200&amp;navigate=yes" target="_blank" rel="noopener">Waze</a><a href="https://maps.apple.com/?q=The%20Highline%20Venue%2C%20Level%203%2F462%20Chapel%20Rd%2C%20Bankstown%20NSW%202200" target="_blank" rel="noopener">Apple Maps</a><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Highline%20Venue%2C%20Level%203%2F462%20Chapel%20Rd%2C%20Bankstown%20NSW%202200" target="_blank" rel="noopener">Google Maps</a></div></div>
       </div>
     </div>
 
